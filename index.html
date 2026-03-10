@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二元一次方程专题练习</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .nav { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .nav-btn {
+            flex: 1;
+            padding: 12px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-btn:hover { background: #f5f5f5; }
+        .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        .progress {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        .question {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-size: 14px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .difficulty {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        .difficulty-easy { background: #e8f5e9; color: #2e7d32; }
+        .difficulty-medium { background: #fff3e0; color: #ef6c00; }
+        .difficulty-hard { background: #ffebee; color: #c62828; }
+        .answer {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1565c0;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .answer:hover { background: #bbdefb; }
+        .answer::before { content: "💡 答案："; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📐 二元一次方程专题练习</h1>
+            <p>基础·提高·应用 · 综合训练</p>
+        </div>
+        
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection(1)">基础练习</button>
+            <button class="nav-btn" onclick="showSection(2)">提高练习</button>
+            <button class="nav-btn" onclick="showSection(3)">应用题</button>
+            <button class="nav-btn" onclick="showSection(4)">综合练习</button>
+        </div>
+        
+        <div class="progress" id="progress">选择上方章节开始练习</div>
+
+        <!-- 基础练习 -->
+        <div id="section1" class="section">
+            <div class="section-title">基础练习 · 代入法与加减法</div>
+
+            <div class="question">
+                <span class="question-number">1</span>
+                y = x + 2, x + y = 8 <span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">x = 3, y = 5</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">2</span>
+                y = 2x - 1, x + y = 7 <span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">x = 4, y = 7</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">3</span>
+                x + y = 10, x - y = 2 <span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">x = 6, y = 4</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">4</span>
+                2x + y = 10, x + y = 7 <span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">x = 3, y = 4</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">5</span>
+                3x + y = 14, x + y = 6 <span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 4, y = 2</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">6</span>
+                4x + 3y = 13, 2x + 5y = 7 <span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 2, y = 1.67（或5/3）</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">7</span>
+                5x - 2y = 11, 3x + 2y = 13 <span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 3, y = 2</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">8</span>
+                y = 3x - 4, 2x - y = 6 <span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">x = 2, y = 2</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">9</span>
+                2x + 3y = 8, 4x - y = 10 <span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 3.8, y = 0.13（或19/5, 2/15）</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">10</span>
+                6x + 4y = 20, 3x + 5y = 25 <span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 0, y = 5</div>
+            </div>
+        </div>
+
+        <!-- 提高练习 -->
+        <div id="section2" class="section hidden">
+            <div class="section-title">提高练习 · 参数与技巧</div>
+
+            <div class="question">
+                <span class="question-number">1</span>
+                若方程组 {2x + y = m, x - y = 4} 的解中 x = 3，求 m 的值<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">m = 11</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">2</span>
+                解方程组 {x + y = 5, x - y = 1}，求 x² + y² 的值<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">13</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">3</span>
+                若 {2x + 3y = 8, ax + y = 2} 有无数解，求 a 的值<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">a = 2/3</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">4</span>
+                解方程组 {3x - 2y = 7, 6x + ky = 14}，当 k 为何值时方程组无解？<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">k = -4</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">5</span>
+                若 {x + y = 3, ax + by = 6} 与 {2x - y = 5, bx - ay = 10} 有相同的解，求 a 和 b<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">a = 1, b = 2</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">6</span>
+                解方程组 {|x| + y = 5, x + |y| = 7<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">(6, -1) 或 (-6, 11)</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">7</span>
+                已知 {2x + y = m + 1, x - y = m - 1}，当 m 为何值时，x 和 y 同号？<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">m > 1</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">8</span>
+                解方程组 {x/2 + y/3 = 7, x/3 + y/2 = 8}<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 18, y = 6</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">9</span>
+                若 {ax + by = c, a²x + b²y = c²} 有唯一解，求 a, b, c 的关系<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">a ≠ b 且 c ≠ 0</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">10</span>
+                解方程组 {1/x + 1/y = 5, 2/x - 1/y = 3}<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">x = 0.5, y = 0.25（或1/2, 1/4）</div>
+            </div>
+        </div>
+
+        <!-- 应用题 -->
+        <div id="section3" class="section hidden">
+            <div class="section-title">应用题 · 行程与工程</div>
+
+            <div class="question">
+                <span class="question-number">1</span>
+                甲、乙两车从相距 300 km 的两地同时出发，相向而行，2 小时后相遇。甲车速度是乙车的 1.5 倍，求两车速度。<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">甲车 90 km/h，乙车 60 km/h</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">2</span>
+                一个两位数，十位数字比个位数字大 3，如果把两个数字交换位置，得到的新数比原数小 27，求这个两位数。<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">52</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">3</span>
+                甲、乙两人合作完成一项工作需要 6 天，甲单独做需要 10 天，问乙单独做需要几天？<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">15 天</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">4</span>
+                某班男生人数是女生的 2 倍，女生比男生少 15 人，求男、女生各多少人。<span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">男生 30 人，女生 15 人</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">5</span>
+                父亲今年 40 岁，儿子 12 岁。几年后父亲的年龄是儿子的 2 倍？<span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">16 年后</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">6</span>
+                甲、乙两地相距 400 km。一列火车从甲地开往乙地，速度为 60 km/h。1 小时后，另一列火车从乙地开往甲地，速度为 80 km/h。求何时相遇。<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">2.5 小时后相遇（从第一列火车出发算起）</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">7</span>
+                某商品原价 100 元，先提价 a%，再降价 a%，结果价格变为 99 元，求 a。<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">a = 10</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">8</span>
+                一个水池有甲、乙两个进水管和丙出水管。甲单独注满需要 4 小时，乙需要 6 小时，丙放满需要 12 小时。问三个水管同时打开，几小时可注满？<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">3 小时</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">9</span>
+                甲、乙两人同时从 A 地出发，甲每小时走 5 km，乙每小时走 4 km。甲走到 B 地后立即以每小时 3 km 的速度返回，与乙相遇时，乙已经走了 6 小时。求 A、B 两地的距离。<span class="difficulty difficulty-hard">困难</span>
+                <div class="answer" onclick="toggle(this)">30 km</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">10</span>
+                某车间有男工和女工，男工比女工多 10 人。如果从男工中调 5 人到女工，则男工人数是女工的 2 倍。求原男、女工各多少人。<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">男工 25 人，女工 15 人</div>
+            </div>
+        </div>
+
+        <!-- 综合练习 -->
+        <div id="section4" class="section hidden">
+            <div class="section-title">综合练习 · 真题模拟</div>
+
+            <div class="question">
+                <span class="question-number">1</span>
+                {x + y = 3, 2x - 3y = -1}<span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">x = 2, y = 1</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">2</span>
+                {3x + 2y = 13, x + 2y = 7}<span class="difficulty difficulty-easy">简单</span>
+                <div class="answer" onclick="toggle(this)">x = 3, y = 2</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">3</span>
+                {5x - 4y = 6, 2x + 3y = 12}<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 3, y = 2</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">4</span>
+                {x - y = 5, 3x + 2y = 10}<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 4, y = -1</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">5</span>
+                {4x + y = 9, 2x + 3y = 5}<span class="difficulty difficulty-medium">中等</span>
+                <div class="answer" onclick="toggle(this)">x = 2, y = 1</div>
+            </div>
+
+            <div class="question">
+                <span class="question-number">6</span>
+            </div>
+
+            <div class="question">
+                <span class="question-number">7</span>
+            </div>
+
+            <div class="question">
+                <span class="question-number">8</span>
+            </div>
+
+            <div class="question">
+                <span class="question-number">9</span>
+            </div>
+
+            <div class="question">
+                <span class="question-number">10</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSection = 1;
+
+        function showSection(sectionId) {
+            // 隐藏所有部分
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('section' + i).classList.add('hidden');
+            }
+
+            // 显示选定的部分
+            document.getElementById('section' + sectionId).classList.remove('hidden');
+
+            // 更新导航按钮状态
+            document.querySelectorAll('.nav-btn').forEach((btn, index) => {
+                if (index + 1 === sectionId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // 更新进度
+            const sectionNames = ['', '基础练习', '提高练习', '应用题', '综合练习'];
+            document.getElementById('progress').textContent = '当前练习：' + sectionNames[sectionId];
+
+            currentSection = sectionId;
+            localStorage.setItem('equationSection', sectionId);
+        }
+
+        function toggle(element) {
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+            } else {
+                element.classList.add('hidden');
+            }
+        }
+
+        // 加载上次进度
+        const savedSection = localStorage.getItem('equationSection');
+        if (savedSection) {
+            showSection(parseInt(savedSection));
+        }
+    </script>
+</body>
+</html>
